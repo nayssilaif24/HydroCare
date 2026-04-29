@@ -1,27 +1,35 @@
-#container {
+.card-total {
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  padding: 30px;
+  border-radius: 20px;
   text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  color: white;
+  margin-bottom: 20px;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.card-total h1 {
+  font-size: 42px;
+  margin: 10px 0;
+  font-weight: bold;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
+.success-text {
+  color: #00ffcc;
+  font-weight: bold;
+  margin-top: 10px;
 }
 
-#container a {
-  text-decoration: none;
+.btn-blue {
+  --background: #1e5bd7;
+  margin-bottom: 10px;
+}
+
+.btn-green {
+  --background: #2ecc71;
+  margin-bottom: 10px;
+}
+
+.btn-purple {
+  --background: #6c3cff;
+  margin-bottom: 10px;
 }

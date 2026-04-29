@@ -1,20 +1,60 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>💧 HydroCare</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <!-- CARD UTAMA -->
+  <div class="card-total">
+
+    <p>Total Hari Ini</p>
+
+    <h1>{{ total }} ml</h1>
+
+    <p>Target: 2000 ml</p>
+
+    <ion-progress-bar [value]="persen()"></ion-progress-bar>
+
+    <p>{{ (persen() * 100) | number:'1.0-0' }}% tercapai</p>
+
+    <p *ngIf="total >= 2000" class="success-text">
+      🎉 Target tercapai!
+    </p>
+
   </div>
+
+  <!-- BUTTON -->
+  <ion-button expand="block" class="btn-blue" (click)="tambahMinum(250)">
+    +250 ML
+  </ion-button>
+
+  <ion-button expand="block" class="btn-green" (click)="tambahMinum(500)">
+    +500 ML
+  </ion-button>
+
+  <ion-button expand="block" class="btn-purple" (click)="tambahMinum(750)">
+    +750 ML
+  </ion-button>
+
+  <ion-button expand="block" color="danger" (click)="reset()">
+    Reset
+  </ion-button>
+
+  <!-- RIWAYAT -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Riwayat Minum</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let item of riwayat">
+          {{ item.jumlah }} ml - {{ item.waktu }}
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
 </ion-content>
